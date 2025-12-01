@@ -1,12 +1,12 @@
-import React from "react";
 
-const Rating = () => {
+
+const Rating = ({value}) => {
+  const stars = Array(value).fill("★")
   return (
     <>
-      <span>★</span>
-      <span>★</span>
-      <span>★</span>
-      <span>★</span>
+      {
+        stars.map((start, index) => <span key={index}>{start}</span>)
+      }
     </>
   );
 };

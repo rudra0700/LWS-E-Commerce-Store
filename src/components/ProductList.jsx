@@ -1,17 +1,15 @@
+
+import { useContext } from "react";
 import ProductCart from "./ProductCart";
+import { ProductContext } from "../context";
 
 const ProductList = () => {
+  const {products} = useContext(ProductContext)
   return (
     <div className="product-grid">
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
-      <ProductCart></ProductCart>
+       {
+         products.map((product) => (<ProductCart key={product.id} product={product} />))
+       }
     </div>
   );
 };
