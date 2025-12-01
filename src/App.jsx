@@ -10,6 +10,7 @@ import { getAllProducts } from "./data/products";
 function App() {
   const [products, setProducts] = useState(getAllProducts());
   const [carts, setCarts] = useState([]);
+  console.log(carts);
   return (
     <>
       <ProductContext provider value={{products, setProducts, carts, setCarts}}>

@@ -8,17 +8,37 @@ const ProductCart = ({ product }) => {
   const [isAddToCart, setIsAddToCart] = useState(false);
 
   const handleAddToCart = (product) => {
-    const found = carts.find((p) => p.id === product.id);
-    if (found) {
-      return alert("Cart Item already exist");
+    if (product.piecesLeft <= 0) {
+      return alert("Stock Out");
     }
-    setCarts([...carts, { ...product, piecesLeft: product.piecesLeft - 1 }]);
+
+    setCarts([...carts, { ...product, quantity: 1 }]);
     setProducts(
       products.map((p) =>
         p.id === product.id ? { ...p, piecesLeft: p.piecesLeft - 1 } : p
       )
     );
     setIsAddToCart(true);
+  };
+
+  const handleRemoveFromCart = (product) => {
+    const found = carts.find((p) => p.id === product.id);
+
+    if (!found) {
+      return alert("Product not found");
+    }
+
+    setCarts(carts.filter((cart) => cart.id !== product.id));
+
+    setProducts(
+      products.map((p) =>
+        p.id === product.id
+          ? { ...p, piecesLeft: p.piecesLeft + found.piecesLeft }
+          : p
+      )
+    );
+
+    setIsAddToCart(false);
   };
   return (
     <div className="bg-gray-100 rounded-lg overflow-hidden transition-transform hover:scale-[1.02] duration-300">
@@ -45,16 +65,21 @@ const ProductCart = ({ product }) => {
           </span>
         </div>
         <p className="font-bold">${product.price} </p>
-        <button
-          onClick={() => handleAddToCart(product)}
-          className="w-full mt-2 bg-black py-1 text-gray-100 rounded flex items-center justify-center"
-        >
-          {isAddToCart ? (
-            <span>Remove From Cart</span>
-          ) : (
-            <span>Add To Cart</span>
-          )}
-        </button>
+        {isAddToCart ? (
+          <button
+            onClick={() => handleRemoveFromCart(product)}
+            className="w-full mt-2 bg-black py-1 text-gray-100 rounded flex items-center justify-center"
+          >
+            Remove from cart
+          </button>
+        ) : (
+          <button
+            onClick={() => handleAddToCart(product)}
+            className="w-full mt-2 bg-black py-1 text-gray-100 rounded flex items-center justify-center"
+          >
+            Add to cart
+          </button>
+        )}
       </div>
     </div>
   );

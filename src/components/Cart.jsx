@@ -3,7 +3,7 @@ import { getImgUrl } from "../utility/imgUrl";
 import { ProductContext } from "../context";
 
 const Cart = ({ cart }) => {
-  const { products, setCarts, setProducts } = useContext(ProductContext);
+  const { products, carts, setCarts, setProducts } = useContext(ProductContext);
   const [price, setPrice] = useState(cart.price);
   const [quantity, setQuantity] = useState(1);
 
@@ -39,6 +39,9 @@ const Cart = ({ cart }) => {
     if (price === cart.price) {
       return;
     }
+
+    setQuantity((prev) => prev - 1);
+
     setPrice((prev) => prev - cart.price);
     setProducts((prev) =>
       prev.map((item) =>
@@ -57,6 +60,16 @@ const Cart = ({ cart }) => {
     );
   };
 
+  const handleDeleteCart = () => {
+    const found = carts.find((p) => p.id === cart.id);
+
+    if (!found) {
+      return alert("Product not found");
+    }
+
+    setCarts(carts.filter((cart) => cart.id !== cart.id));
+  };
+
   return (
     <div className="flex items-start space-x-4 pb-4 border-b border-gray-200 mb-4">
       <div className="w-16 h-16 bg-gray-100 rounded shrink-0 flex items-center justify-center">
@@ -69,7 +82,9 @@ const Cart = ({ cart }) => {
       <div className="grow">
         <div className="flex justify-between">
           <h3 className="font-medium">{cart?.title}</h3>
-          <span className="text-red-500 text-sm">×</span>
+          <span onClick={handleDeleteCart} className="text-red-500 text-sm cursor-pointer">
+            ×
+          </span>
         </div>
         <p className="text-sm text-gray-500">Size: Large</p>
         <p className="text-sm text-gray-500">Color: White</p>
